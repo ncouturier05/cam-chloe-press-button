@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cam Chloe Press Button</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #111; overflow: hidden; }
+    canvas { display: block; }
+
+    #hint {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.3);
+      font: 13px/1 monospace;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+      transition: opacity 0.5s;
+      white-space: nowrap;
+    }
+
+    #key-display {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      color: rgba(255,255,255,0.6);
+      font: bold 18px monospace;
+      letter-spacing: 0.1em;
+      pointer-events: none;
+    }
+
+    #mode-bar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 6px 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    .mode-btn {
+      cursor: pointer;
+      padding: 5px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255,255,255,0.4);
+      font: 13px/1 monospace;
+      letter-spacing: 0.06em;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+      user-select: none;
+    }
+    .mode-btn:hover {
+      color: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.07);
+    }
+    .mode-btn.active {
+      color: #fff;
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.2);
+    }
+    .mode-btn.disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <div id="mode-bar">
+    <button class="mode-btn active" data-mode="texture">Texture</button>
+    <button class="mode-btn"        data-mode="letter">Letter</button>
+    <button class="mode-btn" data-mode="image">Image</button>
+    <button class="mode-btn" data-mode="sound">Sound</button>
+  </div>
+
+  <div id="hint">Press any key — [Delete] clear — [↓] save — [Tab] switch mode</div>
+  <div id="key-display"></div>
+  <script src="characters.js"></script>
+  <script src="sounds.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
